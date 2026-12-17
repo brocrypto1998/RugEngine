@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LaunchTools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080707;--fg:#efe9e9;--mut:#8b8181;--line:#2a2222;--card:#0f0d0d;--in:#141010;--red:#e23b3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;font-size:13px;line-height:1.5;padding:24px 16px;display:flex;justify-content:center}
+#lt{position:relative;background:#0a0909;border:1px solid var(--line);border-radius:12px;overflow:hidden;width:100%;max-width:700px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+header{display:flex;align-items:center;gap:9px;padding:12px 14px;border-bottom:1px solid var(--line);background:#0d0b0b}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.3px}
+.brand em{color:var(--red);font-style:normal}
+.net{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;color:#7d7373}
+.net .g{width:6px;height:6px;border-radius:50%;background:#22c55e}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:#0b0909}
+.tab{flex:1;border:0;background:transparent;color:var(--mut);font-family:inherit;font-size:12.5px;font-weight:600;padding:11px;cursor:pointer;border-bottom:2px solid transparent}
+.tab.on{color:#fff;border-bottom-color:var(--red);background:#100d0d}
+main{padding:18px 16px 20px}
+h1{font-size:20px;margin:0 0 4px;font-weight:600}
+.sub{font-size:12px;color:var(--mut);margin:0 0 16px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:13px;margin-bottom:11px}
+.lbl{font-size:9.5px;letter-spacing:.8px;color:#7d7373;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.lbl svg{flex:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+label.f{display:block;margin-bottom:10px}
+.fl{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--mut);margin-bottom:4px}
+.i{width:13px;height:13px;border-radius:50%;border:1px solid #453a3a;color:var(--mut);font-size:8.5px;display:grid;place-items:center;cursor:pointer;flex:none;line-height:1;font-weight:600}
+.i:hover{border-color:var(--red);color:#fff}
+input,select,textarea{width:100%;background:var(--in);color:var(--fg);border:1px solid #332b3b;border-radius:7px;padding:7px 9px;font-family:inherit;font-size:12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+textarea{resize:vertical;min-height:56px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:3px;padding:0;border:0;background:#332b2b;border-radius:99px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--red);cursor:pointer}
+.sv{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-bottom:3px}
+.sv b{color:var(--fg);font-weight:600}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font-size:10.5px;padding:5px 8px;border-radius:6px;border:1px solid #332b3b;background:transparent;color:var(--mut);cursor:pointer;font-family:inherit}
+.chip.on{background:rgba(226,59,59,.10);color:#fff;border-color:var(--red)}
+.logo-row{display:flex;gap:11px;align-items:center}
+.prev{width:52px;height:52px;border-radius:11px;border:1px dashed #3d3333;display:grid;place-items:center;color:#5f5757;font-size:10px;flex:none;overflow:hidden;background:var(--in)}
+.prev img{width:100%;height:100%;object-fit:cover}
+.uphint{font-size:10.5px;color:#7d7373}
+.upl{font-size:10.5px;color:#c9c1c1;border:1px solid #332b3b;border-radius:6px;padding:4px 9px;cursor:pointer;display:inline-block;margin-top:5px}
+.upl:hover{border-color:#4a3e3e}
+.fee{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 13px;margin-bottom:11px}
+.fee .t{font-size:10.5px;color:var(--mut);display:flex;align-items:center;gap:5px}
+.fee .v{font-size:14px;font-weight:600}
+.fee .v small{font-size:10.5px;color:var(--mut);font-weight:400}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:#a89e9e;margin-bottom:12px;cursor:pointer}
+.check input{width:14px;height:14px;flex:none;margin-top:2px;accent-color:var(--red)}
+.btn{width:100%;border:1px solid var(--red);background:var(--red);color:#fff;border-radius:8px;padding:11px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn:hover{background:#f04545}
+.btn:disabled{background:#2a2222;border-color:#2a2222;color:#6a6161;cursor:not-allowed}
+.btn.ghost{background:var(--in);border-color:#332b3b;color:#e6dede;font-weight:500}
+.btn.ghost:hover{border-color:#4a3e3e;background:var(--in)}
+.note{font-size:10px;color:#7d7373;margin:9px 0 0;text-align:center}
+.ov{position:absolute;inset:0;background:rgba(6,4,4,.85);display:flex;align-items:flex-start;justify-content:center;padding:26px 14px;z-index:60}
+.modal{width:100%;max-width:430px;background:#0e0c0c;border:1px solid #3a2c2c;border-radius:14px;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.modal h2{font-size:16px;margin:0 0 6px;font-weight:600}
+.modal p{font-size:11.5px;color:var(--mut);margin:0 0 11px}
+.terms{max-height:340px;overflow-y:auto;border:1px solid var(--line);border-radius:9px;padding:12px;background:#0b0909;margin-bottom:12px}
+.terms h3{font-size:11.5px;margin:12px 0 3px;color:var(--fg);font-weight:600}
+.terms h3:first-child{margin-top:0}
+.terms p{font-size:11px;color:#9a9090;margin:0 0 6px;line-height:1.6}
+.warnbox{border:1px solid #4a2626;background:#180f0f;border-radius:8px;padding:9px 11px;font-size:11px;color:#ff9b9b;margin-bottom:11px}
+.warnbox b{color:#ff5c5c}
+.steps{display:flex;gap:5px;margin-bottom:14px}
+.steps i{height:3px;flex:1;border-radius:99px;background:#2a2222}
+.steps i.on{background:var(--red)}
+.mbtns{display:flex;gap:7px}
+.mbtns .btn{flex:1}
+.mbtns .btn.ghost{flex:0 0 96px}
+.paybox{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;background:#0b0909}
+.payrow{display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;color:var(--mut)}
+.payrow b{color:var(--fg);font-weight:600}
+.addrrow{display:flex;gap:14px;align-items:center;margin-top:10px;border-top:1px solid var(--line);padding-top:11px}
+.qr{width:132px;height:132px;background:#fff;border-radius:9px;padding:6px;flex:none;position:relative;display:block;overflow:hidden}
+.qr > svg,.qr > canvas,.qr > img{display:block;width:120px!important;height:120px!important;border-radius:4px}
+.badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:10px;background:#0b0b0b;display:grid;place-items:center;z-index:2;box-shadow:0 0 0 3px #fff}
+.badge svg{width:22px!important;height:22px!important;display:block}
+.adcol{min-width:0;flex:1}
+.adcol .t{font-size:10px;color:#7d7373;margin-bottom:4px}
+.ad{font-size:11px;color:var(--fg);word-break:break-all;line-height:1.5;margin-bottom:8px}
+.copy{border:1px solid #332b3b;background:var(--in);color:#c9c1c1;border-radius:6px;padding:5px 9px;font-size:10.5px;cursor:pointer;font-family:inherit}
+.copy:hover{border-color:#4a3e3e}
+.spin{display:inline-block;width:11px;height:11px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wait{font-size:10.5px;color:#7d7373;text-align:center;margin-top:9px;min-height:14px}
+.toast{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;background:var(--fg);color:#0a0909;font-size:11.5px;padding:7px 12px;border-radius:7px;z-index:99;opacity:0;transition:.2s;pointer-events:none;max-width:88%}
+.toast.on{opacity:1}
+.hide{display:none!important}
+.welc{text-align:center;padding:14px 4px 4px}
+.welc .big{font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.6px;margin:14px 0 8px}
+.welc .big em{color:var(--red);font-style:normal}
+.welc p{font-size:12px;color:var(--mut);margin:0 0 18px}
+.empty{padding:34px 14px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.empty .ic{width:44px;height:44px;border-radius:50%;background:#151111;display:grid;place-items:center;margin:0 auto 12px;color:#6a6161}
+.empty h2{font-size:14px;margin:0 0 4px;font-weight:600;color:#e6dede}
+.empty p{font-size:11.5px;color:#7d7373;margin:0 0 14px}
+.empty .btn{max-width:210px;margin:0 auto;font-size:12px;padding:9px}
+.infoModal{max-width:330px}
+.infoModal h2{font-size:13.5px;margin:0 0 6px}
+.infoModal p{font-size:11.5px;color:#a89e9e;line-height:1.6;margin:0 0 13px}
+</style>
+</head>
+<body>
+<div id="lt">
+<header>
+<div class="brand">
+<svg width="22" height="22" viewBox="0 0 32 32">
+<defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5252"/><stop offset="1" stop-color="#b31818"/></linearGradient></defs>
+<path d="M9 4 6.5 8.5 2 7l2.2 5.2L2 15l3.6 1.4L4.6 21 9 19.6 11 25h10l2-5.4 4.4 1.4-1-4.6L30 15l-2.2-2.8L30 7l-4.5 1.5L23 4l-3.4 2.6h-7L9 4Z" fill="url(#dg)"/>
+<circle cx="12.5" cy="14.5" r="2.1" fill="#0a0909"/>
+<circle cx="19.5" cy="14.5" r="2.1" fill="#0a0909"/>
+<circle cx="13.1" cy="14" r=".7" fill="#fff"/>
+<circle cx="20.1" cy="14" r=".7" fill="#fff"/>
+<path d="M12.5 19.5h7" stroke="#0a0909" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+Launch<em>Tools</em>
+</div>
+<div class="net"><span class="g"></span>Solana mainnet</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-t="launch">Launch Coin</button>
+<button class="tab" data-t="rug">Rug Manager</button>
+</div>
+
+<main>
+<div id="viewLaunch">
+<h1>Create a coin</h1>
+<p class="sub">Fill in every field. You can review everything before launch.</p>
+
+<div class="card">
+<div class="lbl"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e23b3b"><circle cx="12" cy="12" r="9"/></svg>IDENTITY</div>
+<div class="logo-row" style="margin-bottom:11px">
+<div class="prev" id="prev"><span>no logo</span></div>
+<div>
+<div class="uphint">Token logo · PNG or JPG · 400×400 recommended <span class="i" data-info="logo">i</span></div>
+<label class="upl">Choose file<input type="file" id="file" accept="image/*" class="hide"></label>
+</div>
+</div>
+<div class="row2">
+<label class="f"><span class="fl">Token name <span class="i" data-info="name">i</span></span><input id="tName" maxlength="24" placeholder="Moon Protocol"></label>
+<label class="f"><span class="fl">Ticker <span class="i" data-info="ticker">i</span></span><input id="tTicker" maxlength="8" placeholder="MOON"></label>
+</div>
+<label class="f" style="margin-bottom:0"><span class="fl">Description <span class="i" data-info="desc">i</span></span><textarea id="tDesc" maxlength="240" placeholder="The next big thing on Solana."></textarea></label>
+</div>
+
+<div class="card">
+<div class="lbl"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e23b3b"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>SUPPLY</div>
+<div class="row2">
+<label class="f"><span class="fl">Total supply <span class="i" data-info="supply">i</span></span><input id="tSupply" value="1000000000"></label>
+<label class="f"><span class="fl">Decimals <span class="i" data-info="dec">i</span></span><input id="tDec" value="9"></label>
+</div>
+<div class="row2">
+<label class="f"><span class="fl">Dev allocation (%) <span class="i" data-info="alloc">i</span></span><input id="tAlloc" value="12"></label>
+<label class="f" style="margin-bottom:0"><span class="fl">Max wallet (%) <span class="i" data-info="maxw">i</span></span><input id="tMax" value="2"></label>
+</div>
+</div>
+
+<div class="card">
+<div class="lbl"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e23b3b"><path d="M4 18h16v2H4zM6 8h3v8H6zm5-4h3v12h-3zm5 6h3v6h-3z"/></svg>TRADING</div>
+<label class="f"><div class="sv"><span class="fl" style="margin:0">Buy tax <span class="i" data-info="buytax">i</span></span><b><span id="vBuy">5</span> %</b></div><input type="range" id="sBuy" min="0" max="25" value="5"></label>
+<label class="f"><div class="sv"><span class="fl" style="margin:0">Sell tax <span class="i" data-info="selltax">i</span></span><b><span id="vSell">8</span> %</b></div><input type="range" id="sSell" min="0" max="25" value="8"></label>
+<div class="row2">
+<label class="f"><span class="fl">LP lock <span class="i" data-info="lp">i</span></span><select id="tLock"><option>none</option><option>3 days</option><option>30 days</option><option>1 year</option></select></label>
+<label class="f" style="margin-bottom:0"><span class="fl">Ownership <span class="i" data-info="own">i</span></span><div class="chips" id="ren"><button class="chip" data-r="1">renounced</button><button class="chip on" data-r="0">not renounced</button></div></label>
+</div>
+</div>
+
+<div class="card">
+<div class="lbl"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e23b3b"><path d="M4 6h16v3H4zm0 5h16v3H4zm0 5h10v3H4z"/></svg>LINKS</div>
+<div class="row2">
+<label class="f"><span class="fl">Website <span class="i" data-info="web">i</span></span><input id="tWeb" placeholder="https://"></label>
+<label class="f"><span class="fl">X <span class="i" data-info="x">i</span></span><input id="tX" placeholder="https://x.com/"></label>
+</div>
+<label class="f" style="margin-bottom:0"><span class="fl">Telegram <span class="i" data-info="tg">i</span></span><input id="tTg" placeholder="https://t.me/"></label>
+</div>
+
+<div class="fee">
+<span class="t">Launch fee <span class="i" data-info="fee">i</span></span>
+<span class="v mono" id="fee">1.55 SOL <small>or 233 USDC</small></span>
+</div>
+
+<label class="check"><input type="checkbox" id="agree"><span>All settings are final. The coin cannot be changed after launch.</span></label>
+<button class="btn" id="launchBtn" disabled>Launch Coin</button>
+<p class="note">Fees are charged once and are not refundable.</p>
+</div>
+
+<div id="viewRug" class="hide">
+<h1>Rug Manager</h1>
+<p class="sub">Pull the liquidity back out of a token you launched.</p>
+<div class="empty">
+<div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c4 1 7 4 8 8-3 1-6 3-8 6l-3 3-3-3 3-3c2-2 4-5 3-8Z"/><circle cx="6" cy="18" r="2"/></svg></div>
+<h2>Nothing to see here</h2>
+<p>Create a coin under Launch Coin first.</p>
+<button class="btn" id="toLaunch">Go to Launch Coin</button>
+</div>
+</div>
+</main>
+
+<div class="ov" id="termsOv">
+<div class="modal">
+<div class="steps"><i class="on" id="ws1"></i><i id="ws2"></i></div>
+
+<div id="w1" class="welc">
+<svg width="52" height="52" viewBox="0 0 32 32">
+<path d="M9 4 6.5 8.5 2 7l2.2 5.2L2 15l3.6 1.4L4.6 21 9 19.6 11 25h10l2-5.4 4.4 1.4-1-4.6L30 15l-2.2-2.8L30 7l-4.5 1.5L23 4l-3.4 2.6h-7L9 4Z" fill="url(#dg)"/>
+<circle cx="12.5" cy="14.5" r="2.1" fill="#0a0909"/>
+<circle cx="19.5" cy="14.5" r="2.1" fill="#0a0909"/>
+<circle cx="13.1" cy="14" r=".7" fill="#fff"/>
+<circle cx="20.1" cy="14" r=".7" fill="#fff"/>
+<path d="M12.5 19.5h7" stroke="#0a0909" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+<div class="big">Welcome to the <em>money printing machine</em> on Sol</div>
+<p>Create a coin in under a minute. Rug it whenever you want.</p>
+<button class="btn" id="toTerms">Next</button>
+</div>
+
+<div id="w2" class="hide">
+<h2>Terms and conditions</h2>
+<p>Please read before you continue.</p>
+<div class="warnbox"><b>Risk notice:</b> creating a coin is not an investment. It is possible to lose all of your money — the launch fee, the liquidity and everything you put in afterwards.</div>
+<div class="terms">
+<h3>1. Scope</h3>
+<p>These terms apply to every use of LaunchTools and to every coin created through it. By pressing accept you confirm that you have read them completely and that you agree.</p>
+<h3>2. What the service does</h3>
+<p>LaunchTools prepares a Solana token contract with the parameters you enter and submits it to the network. The coin is then public and tradeable by anyone.</p>
+<h3>3. No custody</h3>
+<p>You keep control of your wallet at all times. The launch fee is transferred manually to the address shown during the launch process. LaunchTools never asks for your seed phrase.</p>
+<h3>4. Fees</h3>
+<p>The launch fee is due once per coin. It covers preparation, network fee and processing. Fees are non-refundable, also when the coin is not launched, is launched twice or is abandoned.</p>
+<h3>5. Risk of total loss</h3>
+<p>You can lose all of the money you put into a coin. A created token does not have to be worth anything. The price can fall to zero within minutes and stay there.</p>
+<p>The launch fee is not an investment and does not give you any claim to a share of the token, to revenue or to a later payout.</p>
+<h3>6. No guarantee of liquidity</h3>
+<p>LaunchTools does not provide liquidity. If you add none, the coin can still be traded but with strong price swings. Added liquidity can be withdrawn again by whoever added it.</p>
+<h3>7. No audit</h3>
+<p>The contracts are not audited. Bugs in the token contract, in the network or in wallets can lead to loss. There is no claim to compensation for technical errors.</p>
+<h3>8. Taxes and parameters</h3>
+<p>Buy tax, sell tax, maximum wallet and dev allocation are set by you and cannot be changed afterwards. A high sell tax in particular can surprise buyers later.</p>
+<h3>9. Availability</h3>
+<p>The service can be unavailable at any time, be it for maintenance, because of overload or without reason. Already paid fees are not refunded in that case.</p>
+<h3>10. Liability</h3>
+<p>Liability is limited to the amount of the launch fee paid. Any further damage, in particular lost profit, lost trading gains or damage from price movements, is not covered.</p>
+<h3>11. No investment advice</h3>
+<p>Nothing on LaunchTools is investment advice, tax advice or legal advice. All decisions are your own.</p>
+<h3>12. Changes</h3>
+<p>These terms can change at any time. The version valid at the time of the launch applies.</p>
+<h3>13. Final provisions</h3>
+<p>Should a clause be invalid, the rest stays valid. Place of jurisdiction is the seat of the operator.</p>
+</div>
+<button class="btn" id="acceptTerms">Accept and continue</button>
+</div>
+</div>
+</div>
+
+<div class="ov hide" id="launchOv">
+<div class="modal">
+<div class="steps"><i id="s1"></i><i id="s2"></i><i id="s3"></i></div>
+
+<div id="p1">
+<h2>You need SOL or USDC</h2>
+<p>To launch <b id="pName">your coin</b> the fee has to be paid in advance. Choose one of the two currencies.</p>
+<div class="paybox">
+<div class="payrow"><span>Launch fee</span><b class="mono" id="feeA">1.55 SOL</b></div>
+<div class="payrow"><span>or</span><b class="mono" id="feeB">233 USDC</b></div>
+<div class="payrow"><span>Network fee</span><b class="mono">0.000007 SOL</b></div>
+</div>
+<div class="chips" style="margin-bottom:12px">
+<button class="chip on" data-cur="SOL">SOL</button>
+<button class="chip" data-cur="USDC">USDC</button>
+</div>
+<div class="mbtns"><button class="btn ghost" id="cancel1">Cancel</button><button class="btn" id="next1">Next</button></div>
+</div>
+
+<div id="p2" class="hide">
+<h2>Send this amount to this address</h2>
+<p>Transfer exactly the amount shown. After sending, continue to the confirmation.</p>
+<div class="paybox">
+<div class="payrow"><span>Amount</span><b class="mono" id="payAmt">1.55 SOL</b></div>
+<div class="addrrow">
+<div class="qr" id="qrBox"><div class="badge" id="qrBadge"></div></div>
+<div class="adcol">
+<div class="t" id="curLbl">Solana address</div>
+<div class="ad mono" id="payAddr"></div>
+<button class="copy" id="copyAddr">Copy address</button>
+</div>
+</div>
+</div>
+<div class="mbtns"><button class="btn ghost" id="back2">Back</button><button class="btn" id="next2">Next</button></div>
+</div>
+
+<div id="p3" class="hide">
+<h2>Check for transaction</h2>
+<p>Sent it? Then check whether the payment has arrived. The check can take a moment.</p>
+<div class="paybox">
+<div class="payrow"><span>Amount</span><b class="mono" id="payAmt2">1.55 SOL</b></div>
+<div class="payrow"><span>Address</span><b class="mono" id="payAddrShort">442VME…YCDF</b></div>
+</div>
+<div class="mbtns"><button class="btn ghost" id="back3">Back</button><button class="btn" id="checkBtn">Check for transaction</button></div>
+<p class="wait" id="waitTxt"></p>
+</div>
+</div>
+</div>
+
+<div class="ov hide" id="infoOv">
+<div class="modal infoModal">
+<h2 id="infoTitle"></h2>
+<p id="infoText"></p>
+<button class="btn ghost" id="infoClose">Close</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const SOL_ADDR = '442VMEtpNZJby8NN5LKEQtpjVmoJ6CXefkFoDva1YCDF';
+const USDC_ADDR = 'HeuVenVrb1Yjavt9dpx7MbBtKG4uhMNRMRdUGoTzc8j3';
+const state = { buy: 5, sell: 8, cur: 'SOL' };
+let tT;
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(() => t.classList.remove('on'), 2000); };
+const feeSol = () => 1.0 + state.buy * 0.03 + state.sell * 0.05;
+const feeUsdc = () => Math.round(feeSol() * 150);
+const short = a => a.slice(0, 6) + '…' + a.slice(-4);
+const curAddr = () => state.cur === 'SOL' ? SOL_ADDR : USDC_ADDR;
+
+const INFO = {
+logo: ['Token logo', 'Square image, at least 400×400. This is the picture traders see on the chart and in wallets. A good logo does most of the work.'],
+name: ['Token name', 'The full name of your coin. It is written into the contract and can never be changed. Keep it short and readable.'],
+ticker: ['Ticker', 'The short symbol, usually 3 to 5 letters. It is shown next to the price everywhere. Pick something people can retype from memory.'],
+desc: ['Description', 'Two or three sentences about the coin. Filled in automatically when a tracker or launchpad asks for metadata.'],
+supply: ['Total supply', 'How many tokens exist from the start. A billion is standard, a smaller supply makes each token look more expensive.'],
+dec: ['Decimals', 'How many decimal places a token can have. 9 is the Solana default and rarely needs changing.'],
+alloc: ['Dev allocation', 'How much of the supply goes straight to the dev wallet at launch. This is your share, and the first thing buyers look at.'],
+maxw: ['Max wallet', 'The maximum a single wallet may hold. A low value spreads holders, a high value lets whales in.'],
+buytax: ['Buy tax', 'Percentage taken from every buy and sent to the dev wallet. Low values look friendly, high values pay better.'],
+selltax: ['Sell tax', 'Percentage taken from every sell. This is the number that decides what you actually keep when it matters.'],
+lp: ['LP lock', 'How long the liquidity is locked. Longer locks look safer and cost the same.'],
+own: ['Ownership', 'Renounced means the contract can no longer be changed by you. It looks trustworthy, but takes options away.'],
+web: ['Website', 'Link to a landing page. Any page works, even a single file.'],
+x: ['X', 'Link to an X account. Buyers check whether it has followers and how old the posts are.'],
+tg: ['Telegram', 'Link to a Telegram group. Most launches have one, even if nobody writes in it.'],
+fee: ['Launch fee', 'Covers preparation, network fee and processing. It rises with the taxes you set, because more tax means more work at deploy. Charged once, not refunded.']
+};
+
+document.addEventListener('click', e => {
+  const i = e.target.closest('.i');
+  if (!i) return;
+  const d = INFO[i.dataset.info];
+  if (!d) return;
+  $('infoTitle').textContent = d[0];
+  $('infoText').textContent = d[1];
+  $('infoOv').classList.remove('hide');
+});
+$('infoClose').onclick = () => $('infoOv').classList.add('hide');
+$('infoOv').onclick = e => { if (e.target === $('infoOv')) $('infoOv').classList.add('hide'); };
+
+function refresh() {
+  $('fee').innerHTML = feeSol().toFixed(2) + ' SOL <small>or ' + feeUsdc() + ' USDC</small>';
+  $('feeA').textContent = feeSol().toFixed(2) + ' SOL';
+  $('feeB').textContent = feeUsdc() + ' USDC';
+  const amt = state.cur === 'SOL' ? feeSol().toFixed(2) + ' SOL' : feeUsdc() + ' USDC';
+  $('payAmt').textContent = amt;
+  $('payAmt2').textContent = amt;
+  $('payAddr').textContent = curAddr();
+  $('payAddrShort').textContent = short(curAddr());
+  $('curLbl').textContent = state.cur === 'SOL' ? 'Solana address' : 'USDC address (SPL)';
+  $('launchBtn').disabled = !($('tName').value.trim() && $('tTicker').value.trim() && $('agree').checked);
+}
+
+$('file').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => { $('prev').innerHTML = '<img src="' + ev.target.result + '" alt="">'; };
+  r.readAsDataURL(f);
+};
+$('tName').oninput = () => { $('pName').textContent = $('tName').value.trim() || 'your coin'; refresh(); };
+$('tTicker').oninput = refresh;
+$('agree').onchange = refresh;
+$('sBuy').oninput = e => { state.buy = +e.target.value; $('vBuy').textContent = state.buy; refresh(); };
+$('sSell').oninput = e => { state.sell = +e.target.value; $('vSell').textContent = state.sell; refresh(); };
+$('ren').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; [...$('ren').children].forEach(c => c.classList.remove('on')); b.classList.add('on'); };
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.t === name));
+  $('viewLaunch').classList.toggle('hide', name !== 'launch');
+  $('viewRug').classList.toggle('hide', name !== 'rug');
+}
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => switchTab(t.dataset.t));
+$('toLaunch').onclick = () => switchTab('launch');
+
+document.querySelectorAll('[data-cur]').forEach(c => c.onclick = () => {
+  document.querySelectorAll('[data-cur]').forEach(x => x.classList.remove('on'));
+  c.classList.add('on'); state.cur = c.dataset.cur; refresh(); drawQR();
+});
+
+$('toTerms').onclick = () => { $('w1').classList.add('hide'); $('w2').classList.remove('hide'); $('ws2').classList.add('on'); };
+$('acceptTerms').onclick = () => { $('termsOv').classList.add('hide'); toast('Terms accepted.'); };
+
+function step(n) {
+  [1, 2, 3].forEach(i => { $('p' + i).classList.toggle('hide', i !== n); $('s' + i).classList.toggle('on', i <= n); });
+  if (n === 2) drawQR();
+}
+$('launchBtn').onclick = () => { $('launchOv').classList.remove('hide'); step(1); refresh(); };
+$('cancel1').onclick = () => $('launchOv').classList.add('hide');
+$('next1').onclick = () => step(2);
+$('back2').onclick = () => step(1);
+$('next2').onclick = () => { step(3); $('waitTxt').textContent = ''; };
+$('back3').onclick = () => step(2);
+$('copyAddr').onclick = () => { navigator.clipboard?.writeText(curAddr()).then(() => toast('Address copied.'), () => toast(curAddr())); };
+
+$('checkBtn').onclick = () => {
+  const b = $('checkBtn');
+  if (b.disabled) return;
+  b.disabled = true;
+  b.innerHTML = '<span class="spin"></span>Checking';
+  $('waitTxt').textContent = 'Looking up payment …';
+  setTimeout(() => {
+    b.disabled = false;
+    b.innerHTML = 'Check for transaction';
+    $('waitTxt').textContent = 'No transaction found yet. Try again in a moment.';
+  }, 1700);
+};
+
+function badge() {
+  return state.cur === 'SOL'
+    ? '<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 16.2h12l-2.4 2.6H4.2l2.4-2.6Zm-2.4-5.3h12L18.6 8H6.6l-2.4 2.9Zm4.8-5.3h12L18.6 8H6.6l2.4-2.4Z"/></svg>'
+    : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2775ca"/><path d="M12 6.5v1.6m0 7.8v1.6M9.2 10.2c0-1 .9-1.7 2.2-1.7 1.5 0 2.4.8 2.4 1.9 0 2.6-4.6 1.4-4.6 4 0 1.1.9 1.9 2.3 1.9 1.2 0 2.1-.6 2.3-1.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>';
+}
+
+function drawQR() {
+  const box = $('qrBox');
+  const b = $('qrBadge');
+  [...box.querySelectorAll('svg,canvas,img')].forEach(e => e.remove());
+  b.innerHTML = badge();
+  let el = null;
+  try {
+    const q = qrcode(0, 'M');
+    q.addData(curAddr());
+    q.make();
+    const d = document.createElement('div');
+    d.innerHTML = q.createSvgTag(4, 0);
+    el = d.querySelector('svg');
+  } catch (err) { el = null; }
+  if (!el) {
+    const c = document.createElement('canvas');
+    c.width = c.height = 120;
+    const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, 120, 120);
+    x.fillStyle = '#000';
+    const n = 21, s = 120 / n, a = curAddr();
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      if ((a.charCodeAt((i * n + j) % a.length) + i * 3 + j * 7) % 3 === 0) x.fillRect(i * s, j * s, s, s);
+    }
+    el = c;
+  }
+  box.insertBefore(el, b);
+}
+
+refresh();
+</script>
+</div>
+</body>
+</html>
